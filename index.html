@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#1a1025">
+    <meta name="description" content="36 preguntas para conectar profundamente con quienes importan">
+    <title>Deep Connect · 36 Preguntas para Conectar</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            overscroll-behavior: none;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #1a1025;
+            color: #e8e6e3;
+            -webkit-font-smoothing: antialiased;
+            user-select: none;
+            -webkit-user-select: none;
+            position: relative;
+            font-size: clamp(14px, 2.5vw, 16px);
+        }
+
+        /* Fondo con gradiente y orbes */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(212, 165, 116, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(180, 130, 90, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at center, #2a1f3d 0%, #1a1025 100%);
+            z-index: 0;
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.2;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .orb-1 {
+            width: clamp(120px, 30vw, 200px);
+            height: clamp(120px, 30vw, 200px);
+            background: radial-gradient(circle, #d4a574 0%, transparent 70%);
+            top: 10%;
+            left: -50px;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            width: clamp(100px, 25vw, 150px);
+            height: clamp(100px, 25vw, 150px);
+            background: radial-gradient(circle, #a07850 0%, transparent 70%);
+            bottom: 20%;
+            right: -30px;
+            animation: float 18s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(30px, -20px); }
+            66% { transform: translate(-20px, 20px); }
+        }
+
+        .app-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        /* Barra de progreso */
+        .progress-bar {
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.05);
+            flex-shrink: 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #d4a574 0%, #b8935f 100%);
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 0 8px rgba(212, 165, 116, 0.4);
+        }
+
+        /* Contenedor de tarjetas */
+        .cards-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            padding: clamp(0.5rem, 2vh, 1.5rem);
+        }
+
+        .card {
+            position: absolute;
+            width: calc(100% - clamp(1.5rem, 5vw, 2.5rem));
+            max-width: min(420px, 92vw);
+            background: linear-gradient(145deg, #1e1a28 0%, #181420 100%);
+            border-radius: clamp(16px, 4vw, 24px);
+            padding: clamp(1.5rem, 4vh, 2.2rem) clamp(1.2rem, 4vw, 1.8rem);
+            text-align: center;
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(212, 165, 116, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 165, 116, 0.12);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: clamp(320px, 55vh, 480px);
+            max-height: 75vh;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), 
+                        opacity 0.5s ease;
+            touch-action: pan-y;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(212, 165, 116, 0.3) transparent;
+        }
+
+        .card::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        .card::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .card::-webkit-scrollbar-thumb {
+            background: rgba(212, 165, 116, 0.3);
+            border-radius: 2px;
+        }
+
+        /* Logo animado */
+        .card-logo {
+            width: clamp(45px, 9vw, 60px);
+            height: clamp(45px, 9vw, 60px);
+            margin-bottom: clamp(0.8rem, 2vh, 1.2rem);
+            animation: logoFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .card-logo svg {
+            width: 100%;
+            height: 100%;
+            stroke: #d4a574;
+            fill: none;
+            stroke-width: 1.2;
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            font-weight: 500;
+            margin-bottom: clamp(0.3rem, 1vh, 0.5rem);
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #e8e6e3 0%, #d4a574 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-subtitle {
+            font-size: clamp(0.85rem, 2.3vw, 1rem);
+            color: #d4a574;
+            font-style: italic;
+            margin-bottom: clamp(1rem, 2.5vh, 1.5rem);
+        }
+
+        .card-section {
+            width: 100%;
+            text-align: left;
+            margin-bottom: clamp(0.8rem, 2vh, 1.2rem);
+        }
+
+        .card-section h3 {
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            color: #d4a574;
+            margin-bottom: clamp(0.4rem, 1vh, 0.6rem);
+            font-weight: 600;
+        }
+
+        .card-section p {
+            font-size: clamp(0.82rem, 2.1vw, 0.92rem);
+            line-height: 1.5;
+            color: #b8b8b8;
+            margin-bottom: clamp(0.3rem, 0.8vh, 0.5rem);
+        }
+
+        .card-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-section strong {
+            color: #e8e6e3;
+            font-weight: 500;
+        }
+
+        .card-section ul {
+            list-style: none;
+        }
+
+        .card-section li {
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            line-height: 1.5;
+            color: #b8b8b8;
+            margin-bottom: clamp(0.3rem, 0.8vh, 0.5rem);
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .card-section li:before {
+            content: "◆";
+            position: absolute;
+            left: 0;
+            color: #d4a574;
+            font-size: 0.5em;
+        }
+
+        /* Pregunta */
+        .question-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.2rem, 4.2vw, 1.5rem);
+            font-weight: 400;
+            line-height: 1.4;
+            color: #e8e6e3;
+            letter-spacing: 0.01em;
+            margin: auto 0;
+        }
+
+        /* Tarjeta final */
+        .end-icon {
+            width: clamp(45px, 9vw, 60px);
+            height: clamp(45px, 9vw, 60px);
+            margin-bottom: clamp(0.8rem, 2vh, 1.2rem);
+            animation: endPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes endPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .end-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: #d4a574;
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .end-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            font-weight: 500;
+            margin-bottom: clamp(0.3rem, 1vh, 0.5rem);
+            background: linear-gradient(135deg, #d4a574 0%, #b8935f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .end-subtitle {
+            font-size: clamp(0.85rem, 2.3vw, 0.95rem);
+            color: #8a8a8a;
+            font-style: italic;
+            margin-bottom: clamp(1rem, 2.5vh, 1.5rem);
+        }
+
+        .syntax-block {
+            width: 100%;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(0.7rem, 1.8vw, 0.85rem);
+            background: rgba(212, 165, 116, 0.06);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            border-left: 3px solid #d4a574;
+            border-radius: clamp(8px, 2vw, 12px);
+            padding: clamp(0.8rem, 2.5vh, 1.2rem);
+            color: #d4a574;
+            line-height: 1.7;
+            text-align: left;
+            margin-bottom: clamp(1rem, 2.5vh, 1.5rem);
+            word-break: break-word;
+        }
+
+        .syntax-block .key { color: #b8b8b8; }
+        .syntax-block .value { color: #d4a574; }
+
+        .end-message {
+            font-size: clamp(0.82rem, 2.1vw, 0.92rem);
+            line-height: 1.6;
+            color: #b8b8b8;
+            margin-bottom: clamp(0.6rem, 1.5vh, 0.9rem);
+            text-align: left;
+            width: 100%;
+        }
+
+        .end-message strong { color: #e8e6e3; font-weight: 500; }
+
+        .end-final {
+            font-size: clamp(0.78rem, 2vw, 0.88rem);
+            color: #8a8a8a;
+            line-height: 1.5;
+            text-align: left;
+            width: 100%;
+            margin-top: clamp(0.6rem, 1.5vh, 0.9rem);
+            padding-top: clamp(0.8rem, 2vh, 1.2rem);
+            border-top: 1px solid rgba(212, 165, 116, 0.15);
+        }
+
+        .end-hint {
+            font-size: clamp(0.7rem, 1.8vw, 0.8rem);
+            color: #6a6a6a;
+            margin-top: clamp(1rem, 2.5vh, 1.5rem);
+            font-style: italic;
+        }
+
+        /* Swipe hint */
+        .swipe-hint {
+            position: absolute;
+            bottom: clamp(1rem, 3vh, 1.5rem);
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: #6a6a6a;
+            font-size: clamp(0.7rem, 1.8vw, 0.8rem);
+            font-style: italic;
+            opacity: 0;
+            animation: swipeHintFade 4s ease-in-out 1.5s forwards;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .swipe-hint.show { opacity: 1; }
+        .swipe-hint .arrow { display: inline-block; animation: swipeArrow 1.5s ease-in-out infinite; }
+
+        @keyframes swipeHintFade {
+            0% { opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.7; }
+            100% { opacity: 0; }
+        }
+
+        @keyframes swipeArrow {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(4px); }
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .card { max-width: 480px; min-height: 520px; }
+            .orb-1, .orb-2 { opacity: 0.15; }
+        }
+
+        @media (min-width: 1024px) {
+            .card { max-width: 520px; }
+        }
+
+        @media (orientation: landscape) and (max-height: 500px) {
+            .card {
+                min-height: 280px; max-height: 85vh;
+                padding: clamp(1rem, 2.5vh, 1.5rem) clamp(1rem, 3vw, 1.5rem);
+            }
+            .card-logo, .end-icon { width: 35px; height: 35px; margin-bottom: 0.5rem; }
+            .card-title, .end-title { font-size: 1.5rem; margin-bottom: 0.2rem; }
+            .card-subtitle, .end-subtitle { margin-bottom: 0.6rem; font-size: 0.8rem; }
+            .card-section { margin-bottom: 0.5rem; }
+            .card-section h3 { font-size: 0.9rem; margin-bottom: 0.3rem; }
+            .card-section p, .card-section li { font-size: 0.75rem; line-height: 1.4; margin-bottom: 0.2rem; }
+            .question-text { font-size: 1rem; }
+            .syntax-block { padding: 0.6rem; font-size: 0.7rem; margin-bottom: 0.6rem; }
+            .end-message, .end-final { font-size: 0.75rem; line-height: 1.4; }
+            .orb-1, .orb-2 { display: none; }
+        }
+
+        @media (max-width: 380px) {
+            .orb-1, .orb-2 { display: none; }
+            .card { padding: 1.2rem 1rem; }
+            .card-section li { font-size: 0.78rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="app-container">
+        <div class="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div class="cards-wrapper" id="cards-wrapper"></div>
+
+        <div class="swipe-hint" id="swipe-hint">
+            <span>Desliza</span>
+            <span class="arrow">→</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ============================================
+            // DEFINICIÓN DE TARJETAS
+            // ============================================
+            const introCards = [
+                {
+                    type: 'intro-welcome',
+                    content: `
+                        <div class="card-logo">
+                            <svg viewBox="0 0 60 60">
+                                <circle cx="30" cy="30" r="25" opacity="0.3"/>
+                                <circle cx="30" cy="30" r="15" opacity="0.5"/>
+                                <circle cx="30" cy="30" r="5" fill="#d4a574"/>
+                            </svg>
+                        </div>
+                        <h1 class="card-title">Deep Connect</h1>
+                        <p class="card-subtitle">36 preguntas que abren corazones</p>
+                        <div class="card-section">
+                            <p>Una experiencia diseñada para <strong>generar conexión profunda</strong> con quienes te importan.</p>
+                            <p>Amigos, familiares, pareja, colegas. Sin importar si se conocen hace años o minutos.</p>
+                        </div>
+                    `
+                },
+                {
+                    type: 'intro-creator',
+                    content: `
+                        <div class="card-section">
+                            <h3>El Creador</h3>
+                            <p><strong>Arthur Aron</strong>, psicólogo de la Universidad de Nueva York, desarrolló estas 36 preguntas en 1997.</p>
+                            <p>Su estudio probó que hacer preguntas vulnerables y responder con honestidad puede crear intimidad real en poco tiempo.</p>
+                        </div>
+                    `
+                },
+                {
+                    type: 'intro-purpose',
+                    content: `
+                        <div class="card-section">
+                            <h3>¿Para qué sirve?</h3>
+                            <ul>
+                                <li><strong>Romper el hielo</strong> de forma genuina</li>
+                                <li><strong>Conocer mejor</strong> a alguien en minutos</li>
+                                <li><strong>Ser conocido</strong> sin máscaras</li>
+                                <li><strong>Crear conexión</strong> que trascienda el small talk</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                {
+                    type: 'intro-howto',
+                    content: `
+                        <div class="card-section">
+                            <h3>Cómo Funciona</h3>
+                            <p>Siéntate frente a alguien. Tómate tu tiempo. Lee la pregunta en voz alta.</p>
+                            <p>Ambos responden con honestidad. Sin apurarse. Sin juicios.</p>
+                            <p style="margin-top: 0.8rem; color: #8a8a8a; font-style: italic;">~ 25 minutos de conversación honesta ~</p>
+                        </div>
+                    `
+                }
+            ];
+
+            const questionTexts = [
+                "Si pudieras elegir a cualquier persona del mundo, ¿a quién invitarías a cenar?",
+                "¿Te gustaría ser famoso/a? ¿Por qué lado o haciendo qué?",
+                "Antes de hacer una llamada, ¿ensayás lo que vas a decir? ¿Por qué?",
+                "Para vos, ¿cómo sería un día perfecto?",
+                "¿Cuándo fue la última vez que cantaste estando solo/a? ¿Y para alguien más?",
+                "Si pudieras vivir hasta los 90 años y mantener el cuerpo o la mente de alguien de 30 durante los últimos 60 años de tu vida, ¿con cuál te quedarías?",
+                "¿Tenés alguna corazonada o intuición de cómo vas a morir?",
+                "¿Qué cosas creés que tenemos en común?",
+                "¿Por qué cosa de tu vida te sentís más agradecido/a?",
+                "Si pudieras cambiar algo de cómo te criaron, ¿qué sería?",
+                "Contá la historia de tu vida con todo el detalle que puedas en 4 minutos.",
+                "Si mañana te levantaras con una habilidad o cualidad nueva, ¿cuál te gustaría que fuera?",
+                "Si una bola de cristal te pudiera decir la verdad sobre vos, tu vida, el futuro o lo que sea, ¿qué le preguntarías?",
+                "¿Hay algo que tengas ganas de hacer desde hace un montón? ¿Por qué no lo hiciste todavía?",
+                "¿Cuál sentís que es el mayor logro de tu vida?",
+                "¿Qué es lo que más valorás en un amigo o amiga?",
+                "¿Cuál es tu recuerdo más lindo o que más atesorás?",
+                "¿Cuál es tu recuerdo más triste o doloroso?",
+                "Si supieras que en un año te vas a morir así de la nada, ¿cambiarías algo de tu forma de vivir? ¿Por qué?",
+                "¿Qué significa la amistad para vos?",
+                "¿Qué lugar tienen el amor y el cariño en tu vida?",
+                "Digan una y una, cinco cosas que les gusten o consideren positivas del otro.",
+                "¿Tu familia es unida y cariñosa? ¿Creés que tu infancia fue más feliz que la del resto?",
+                "¿Cómo te sentís con la relación que tenés con tu vieja?",
+                "Armá tres frases que arranquen con 'nosotros'. Por ejemplo: 'Nosotros estamos en este lugar sintiendo...'.",
+                "Completá esta frase: 'Ojalá tuviera a alguien con quien compartir...'.",
+                "Si nos hacemos muy amigos, ¿qué sería importante que sepa de vos?",
+                "¿Qué es lo que más te gusta de mí? Sé re honesto/a y decime cosas que no le dirías a alguien que recién conocés.",
+                "Contá algún papelón o momento vergonzoso de tu vida.",
+                "¿Cuándo fue la última vez que lloraste frente a alguien? ¿Y estando solo/a?",
+                "Decime algo que ya te esté gustando de mí.",
+                "¿Hay algo que te parezca demasiado serio como para hacer un chiste o joder con eso?",
+                "Si te fueras a morir esta noche sin poder hablar con nadie, ¿qué lamentarías no haberle dicho a alguien? ¿Por qué no se lo dijiste todavía?",
+                "Se te incendia la casa con todas tus cosas adentro. Después de salvar a tu gente y a tus mascotas, te queda tiempo para entrar una sola vez más y rescatar una sola cosa. ¿Qué sacarías? ¿Por qué?",
+                "De toda tu familia, ¿la muerte de quién te dolería más? ¿Por qué?",
+                "Contá un problema personal y pedile al otro que te diga cómo lo habría resuelto. Después, preguntale cómo te ve a vos frente a ese problema."
+            ];
+
+            const endCardContent = `
+                <div class="end-icon">
+                    <svg viewBox="0 0 70 70">
+                        <circle cx="35" cy="35" r="30" opacity="0.3" fill="none" stroke="#d4a574" stroke-width="1.5"/>
+                        <path d="M25 35L32 42L45 28" stroke="#d4a574" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    </svg>
+                </div>
+                <h1 class="end-title">Conexión</h1>
+                <p class="end-subtitle">establecida</p>
+                
+                <div class="syntax-block">
+<span class="key">conexión</span>() {<br>
+&nbsp;&nbsp;<span class="key">vulnerabilidad</span>: <span class="value">true</span><br>
+&nbsp;&nbsp;<span class="key">honestidad</span>: <span class="value">verdadera</span><br>
+&nbsp;&nbsp;<span class="key">escucha</span>: <span class="value">activa</span><br>
+&nbsp;&nbsp;<span class="key">juicio</span>: <span class="value">null</span><br>
+&nbsp;&nbsp;<span class="key">resultado</span>: <span class="value">autenticidad</span><br>
+}
+                </div>
+
+                <p class="end-message">
+                    Pasaron por 36 preguntas. Algunas cómodas, otras incómodas. 
+                    Hubo silencios que probablemente dijeron más que mil palabras.
+                </p>
+
+                <p class="end-final">
+                    Esto no termina acá. Lo que hagas con esta conversación — 
+                    <strong>cómo la recuerdes, cómo la cultives, cómo la continúes</strong> — 
+                    depende completamente de ustedes.
+                </p>
+
+                <p class="end-hint">Desliza para reiniciar ↻</p>
+            `;
+
+            const ALL_CARDS = [
+                ...introCards.map(c => c), // 4 intro
+                ...questionTexts.map(text => ({ type: 'question', text })), // 36 preguntas
+                { type: 'end-syntax', content: endCardContent } // 1 end
+            ];
+
+            // ============================================
+            // ESTADO Y ELEMENTOS
+            // ============================================
+            const STORAGE_KEY = 'deepconnect_favs';
+            let currentIndex = 0;
+            let favorites = new Set();
+            let touchStartX = 0, touchStartY = 0, touchCurrentX = 0, touchCurrentY = 0;
+            let isSwiping = false, swipeDirection = null;
+            const SWIPE_THRESHOLD = 55;
+            const VERTICAL_THRESHOLD = 70;
+            const HORIZONTAL_LOCK = 30;
+
+            const cardsWrapper = document.getElementById('cards-wrapper');
+            const progressFill = document.getElementById('progress-fill');
+            const swipeHint = document.getElementById('swipe-hint');
+
+            function loadFavorites() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved) favorites = new Set(JSON.parse(saved));
+                } catch(e) {}
+            }
+
+            function saveFavorites() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify([...favorites]));
+                } catch(e) {}
+            }
+
+            function updateProgress() {
+                const progress = ((currentIndex + 1) / ALL_CARDS.length) * 100;
+                progressFill.style.width = progress + '%';
+            }
+
+            function vibrar() {
+                if (navigator.vibrate) {
+                    try { navigator.vibrate(8); } catch(e) {}
+                }
+            }
+
+            // ============================================
+            // RENDERIZADO
+            // ============================================
+            function renderCards() {
+                cardsWrapper.innerHTML = '';
+                ALL_CARDS.forEach((cardData, index) => {
+                    const card = document.createElement('div');
+                    card.classList.add('card');
+                    if (cardData.type === 'question') {
+                        card.classList.add('question-card');
+                        const p = document.createElement('p');
+                        p.classList.add('question-text');
+                        p.textContent = cardData.text;
+                        card.appendChild(p);
+                    } else if (cardData.type.startsWith('intro-')) {
+                        card.innerHTML = cardData.content;
+                    } else if (cardData.type === 'end-syntax') {
+                        card.innerHTML = cardData.content;
+                    }
+                    card.dataset.index = index;
+
+                    // Eventos táctiles
+                    card.addEventListener('touchstart', handleTouchStart, { passive: true });
+                    card.addEventListener('touchmove', handleTouchMove, { passive: false });
+                    card.addEventListener('touchend', handleTouchEnd);
+                    card.addEventListener('mousedown', handleMouseDown);
+                    card.addEventListener('mousemove', handleMouseMove);
+                    card.addEventListener('mouseup', handleMouseEnd);
+                    card.addEventListener('mouseleave', handleMouseEnd);
+
+                    cardsWrapper.appendChild(card);
+                });
+            }
+
+            function updateCardPositions() {
+                const cards = document.querySelectorAll('.card');
+                cards.forEach((card, index) => {
+                    const offset = index - currentIndex;
+                    card.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease';
+                    if (offset === 0) {
+                        card.style.transform = 'translateX(0) scale(1)';
+                        card.style.opacity = '1';
+                        card.style.zIndex = '10';
+                        card.style.pointerEvents = 'auto';
+                    } else if (offset === 1) {
+                        card.style.transform = 'translateX(15px) scale(0.95)';
+                        card.style.opacity = '0.4';
+                        card.style.zIndex = '5';
+                        card.style.pointerEvents = 'none';
+                    } else if (offset === -1) {
+                        card.style.transform = 'translateX(-15px) scale(0.95)';
+                        card.style.opacity = '0.4';
+                        card.style.zIndex = '5';
+                        card.style.pointerEvents = 'none';
+                    } else {
+                        card.style.transform = 'translateX(0) scale(0.9)';
+                        card.style.opacity = '0';
+                        card.style.zIndex = '1';
+                        card.style.pointerEvents = 'none';
+                    }
+                });
+            }
+
+            // ============================================
+            // GESTOS
+            // ============================================
+            function handleTouchStart(e) {
+                isSwiping = true;
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+                touchCurrentX = touchStartX;
+                touchCurrentY = touchStartY;
+                swipeDirection = null;
+                hideHint();
+            }
+
+            function handleTouchMove(e) {
+                if (!isSwiping) return;
+                touchCurrentX = e.touches[0].clientX;
+                touchCurrentY = e.touches[0].clientY;
+                const dx = touchCurrentX - touchStartX;
+                const dy = touchCurrentY - touchStartY;
+                if (Math.abs(dx) > 15 || Math.abs(dy) > 15) {
+                    swipeDirection = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+                }
+            }
+
+            function handleTouchEnd() {
+                if (!isSwiping) return;
+                isSwiping = false;
+                const dx = touchCurrentX - touchStartX;
+                const dy = touchCurrentY - touchStartY;
+                if (swipeDirection === 'left' && Math.abs(dx) > SWIPE_THRESHOLD) {
+                    avanzar();
+                } else if (swipeDirection === 'right' && Math.abs(dx) > SWIPE_THRESHOLD) {
+                    retroceder();
+                } else if (swipeDirection === 'up' && Math.abs(dy) > VERTICAL_THRESHOLD && Math.abs(dx) < HORIZONTAL_LOCK) {
+                    toggleFavorito();
+                }
+            }
+
+            function handleMouseDown(e) {
+                isSwiping = true;
+                touchStartX = e.clientX;
+                touchStartY = e.clientY;
+                touchCurrentX = touchStartX;
+                touchCurrentY = touchStartY;
+                swipeDirection = null;
+                hideHint();
+            }
+
+            function handleMouseMove(e) {
+                if (!isSwiping) return;
+                touchCurrentX = e.clientX;
+                touchCurrentY = e.clientY;
+                const dx = touchCurrentX - touchStartX;
+                const dy = touchCurrentY - touchStartY;
+                if (Math.abs(dx) > 15 || Math.abs(dy) > 15) {
+                    swipeDirection = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+                }
+            }
+
+            function handleMouseEnd() {
+                if (!isSwiping) return;
+                isSwiping = false;
+                const dx = touchCurrentX - touchStartX;
+                const dy = touchCurrentY - touchStartY;
+                if (swipeDirection === 'left' && Math.abs(dx) > SWIPE_THRESHOLD) {
+                    avanzar();
+                } else if (swipeDirection === 'right' && Math.abs(dx) > SWIPE_THRESHOLD) {
+                    retroceder();
+                } else if (swipeDirection === 'up' && Math.abs(dy) > VERTICAL_THRESHOLD && Math.abs(dx) < HORIZONTAL_LOCK) {
+                    toggleFavorito();
+                }
+            }
+
+            function hideHint() {
+                swipeHint.style.opacity = '0';
+                swipeHint.classList.remove('show');
+            }
+
+            // ============================================
+            // NAVEGACIÓN
+            // ============================================
+            function avanzar() {
+                if (currentIndex < ALL_CARDS.length - 1) {
+                    currentIndex++;
+                } else if (currentIndex === ALL_CARDS.length - 1) {
+                    // Reiniciar
+                    currentIndex = 0;
+                }
+                vibrar();
+                updateProgress();
+                updateCardPositions();
+            }
+
+            function retroceder() {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    vibrar();
+                    updateProgress();
+                    updateCardPositions();
+                }
+            }
+
+            function toggleFavorito() {
+                if (currentIndex >= introCards.length && currentIndex < introCards.length + questionTexts.length) {
+                    if (favorites.has(currentIndex)) {
+                        favorites.delete(currentIndex);
+                    } else {
+                        favorites.add(currentIndex);
+                    }
+                    saveFavorites();
+                    vibrar();
+                }
+            }
+
+            // ============================================
+            // INICIALIZACIÓN
+            // ============================================
+            function init() {
+                loadFavorites();
+                renderCards();
+                updateProgress();
+                updateCardPositions();
+                window.addEventListener('resize', () => {});
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
